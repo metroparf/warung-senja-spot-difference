@@ -9,6 +9,7 @@ import {
   remainingCount, levelOf, formatTime,
 } from "./game.js";
 import { attachInput, cursor } from "./input.js";
+import { createStage3D } from "./stage3d.js";
 import {
   setSoundEnabled, isSoundEnabled,
   playFound, playWrong, playHint, playTick, playWin, playLose,
@@ -17,6 +18,16 @@ import {
 const $ = (id) => document.getElementById(id);
 const leftCanvas = $("panel-left");
 const rightCanvas = $("panel-right");
+const stageCanvas = $("stage3d");
+const stage3d = createStage3D(stageCanvas, [leftCanvas, rightCanvas]);
+if (!stage3d) {
+  // No WebGL: fall back to the flat 2D panels so the game stays playable.
+  stageCanvas.hidden = true;
+  for (const c of [leftCanvas, rightCanvas]) {
+    c.hidden = false;
+    c.style.cssText = "width:49%;height:auto;display:inline-block;border-radius:18px;border:4px solid #8a4b21;cursor:crosshair";
+  }
+}
 const game = createGame();
 const shotMode = new URLSearchParams(location.search).get("shot");
 
@@ -127,6 +138,19 @@ function renderPanels(now = Date.now()) {
     for (const mark of game.wrongMarks) drawWrongMark(ctx, mark, now);
     if (!changed) drawCursor(ctx);
   }
+  if (stage3d) {
+    stage3d.refreshPanels();
+    stage3d.render();
+  }
+}
+
+// Gentle idle motion: camera sway, lantern flicker, drifting bokeh.
+if (stage3d) {
+  const idle = () => {
+    stage3d.render();
+    requestAnimationFrame(idle);
+  };
+  requestAnimationFrame(idle);
 }
 
 let animating = false;
@@ -315,9 +339,16 @@ $("overlay-button").addEventListener("click", () => {
 });
 
 attachInput({
-  left: leftCanvas,
-  right: rightCanvas,
+  left: stage3d ? stageCanvas : leftCanvas,
+  right: stage3d ? stageCanvas : rightCanvas,
   onGuess: handleGuess,
+  onStagePointer: stage3d ? (event) => {
+    const hit = stage3d.pick(event);
+    if (!hit) return;
+    cursor.x = hit.x;
+    cursor.y = hit.y;
+    handleGuess(hit.x, hit.y);
+  } : null,
   onHint: handleHint,
   onRestart: () => beginLevel(game.levelIndex),
   onLevel: (index) => beginLevel(index),

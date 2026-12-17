@@ -15,14 +15,19 @@ function panelPoint(canvas, event) {
   };
 }
 
-export function attachInput({ left, right, onGuess, onHint, onRestart, onLevel, onCursorMove }) {
-  for (const [canvas, panel] of [[left, "left"], [right, "right"]]) {
-    canvas.addEventListener("pointerdown", (event) => {
-      const point = panelPoint(canvas, event);
-      cursor.x = point.x;
-      cursor.y = point.y;
-      onGuess(point.x, point.y, panel);
-    });
+export function attachInput({ left, right, onGuess, onHint, onRestart, onLevel, onCursorMove, onStagePointer }) {
+  if (onStagePointer) {
+    // 3D stage: one canvas, raycast picking lives in stage3d.js.
+    left.addEventListener("pointerdown", onStagePointer);
+  } else {
+    for (const [canvas, panel] of [[left, "left"], [right, "right"]]) {
+      canvas.addEventListener("pointerdown", (event) => {
+        const point = panelPoint(canvas, event);
+        cursor.x = point.x;
+        cursor.y = point.y;
+        onGuess(point.x, point.y, panel);
+      });
+    }
   }
 
   const STEP = 14;
