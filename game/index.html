@@ -47,16 +47,15 @@
   <div id="progress-track" aria-hidden="true"><div id="progress-bar"></div></div>
 
   <section id="stage">
-    <figure class="panel-wrap">
-      <figcaption>Gambar asli</figcaption>
-      <canvas id="panel-left" width="560" height="420" tabindex="0"
-        aria-label="Panel gambar asli. Klik perbedaan, atau gerakkan penanda dengan tombol panah lalu tekan Enter."></canvas>
-    </figure>
-    <figure class="panel-wrap">
-      <figcaption>Gambar pasangan</figcaption>
-      <canvas id="panel-right" width="560" height="420" tabindex="0"
-        aria-label="Panel gambar pasangan. Klik perbedaan yang kamu temukan."></canvas>
-    </figure>
+    <div id="panel-labels" aria-hidden="true">
+      <span>Gambar asli</span>
+      <span>Gambar pasangan</span>
+    </div>
+    <canvas id="stage3d" width="1600" height="600" tabindex="0"
+      aria-label="Dua papan gambar di warung senja tiga dimensi. Klik perbedaan, atau gerakkan penanda dengan tombol panah lalu tekan Enter."></canvas>
+    <!-- Offscreen panel paintings; stage3d.js lifts them into the 3D scene. -->
+    <canvas id="panel-left" width="560" height="420" hidden></canvas>
+    <canvas id="panel-right" width="560" height="420" hidden></canvas>
     <div id="overlay" hidden>
       <div id="overlay-card">
         <h2 id="overlay-title">Level selesai</h2>

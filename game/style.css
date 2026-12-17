@@ -148,34 +148,34 @@ body {
 
 #stage {
   position: relative;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
   margin-top: 14px;
 }
 
-.panel-wrap { margin: 0; }
-
-.panel-wrap figcaption {
+#panel-labels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   font-weight: 700;
   color: #7c2d12;
-  margin: 0 0 6px 4px;
+  margin: 0 4px 6px;
   font-size: 15px;
 }
 
-.panel-wrap canvas {
+#panel-labels span:last-child { text-align: center; padding-left: 12%; }
+#panel-labels span:first-child { text-align: center; padding-right: 12%; }
+
+#stage3d {
   width: 100%;
   height: auto;
   display: block;
   border-radius: 18px;
   border: 4px solid #8a4b21;
   box-shadow: var(--shadow);
-  background: #f7e3c2;
+  background: #2e1a33;
   cursor: crosshair;
   touch-action: manipulation;
 }
 
-.panel-wrap canvas:focus-visible { outline: 4px solid var(--teal); outline-offset: 3px; }
+#stage3d:focus-visible { outline: 4px solid var(--teal); outline-offset: 3px; }
 
 #stage.shake { animation: shake 0.32s ease; }
 
